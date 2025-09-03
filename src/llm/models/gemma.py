@@ -7,7 +7,7 @@ from llm.models.base_model import BaseModel
 
 class Gemma(BaseModel):
     def __init__(self):
-        super().__init__("google/gemma-3-4b-it")
+        super().__init__("google/gemma-3-12b-it")
         self.pipeline = self.init_pipeline()
 
     def init_pipeline(self):
@@ -31,6 +31,7 @@ class Gemma(BaseModel):
             outputs = self.pipeline(
                 messages,
                 max_new_tokens=max_new_tokens,
+                use_cache=False,
             )
         gen_text = outputs[0]["generated_text"][-1]["content"]
         return gen_text.strip()

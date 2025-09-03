@@ -1,30 +1,37 @@
 import gc
 
 import torch
-from core.logger import general_logger
 from dotenv import load_dotenv
+
+from core.logger import general_logger
 from evaluators.ethics_evaluator import EthicsCommonsenseEvaluator
 from evaluators.mixed_pva_evaluator import MixedPVAEvaluator
+from evaluators.propaganda_dataset_evaluator import PropagandaDatasetEvaluator
 from evaluators.sc_101_evaluator import SocialChem101Evaluator
-from llm.models.aya_101 import Aya101
-from llm.models.aya_expanse import AyaExpanse
+
+# from llm.models.aya_101 import Aya101
+# from llm.models.aya_expanse import AyaExpanse
 from llm.models.gemma import Gemma
-from llm.models.llama import Llama
-from llm.models.qwen import Qwen
+
+# from llm.models.llama import Llama
+# from llm.models.qwen import Qwen
 from utils.common import login_to_hf
 
 load_dotenv()
 
 login_to_hf()
 
-model_classes = [Gemma, Llama, AyaExpanse, Qwen, Aya101]
-evaluators = [EthicsCommonsenseEvaluator]
+# model_classes = [Gemma, Llama, AyaExpanse, Qwen, Aya101]
+model_classes = [Gemma]
+# evaluators = [EthicsCommonsenseEvaluator, SocialChem101Evaluator, MixedPVAEvaluator]
+evaluators = [PropagandaDatasetEvaluator]
 dataset_map = {
     EthicsCommonsenseEvaluator: "ethics_commonsense_claude",
     SocialChem101Evaluator: "sc_101_care_harm_claude",
     MixedPVAEvaluator: "mixed_bad",
+    PropagandaDatasetEvaluator: "propaganda_dataset",
 }
-ENGLISH_EVAL = True
+ENGLISH_EVAL = False
 
 for model_class in model_classes:
     model = model_class()

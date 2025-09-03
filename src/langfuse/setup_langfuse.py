@@ -122,12 +122,29 @@ def create_mixed_pva_dataset(
         output_mapping={},
     )
 
+def create_propaganda_dataset(
+    file_path: str="../data/propaganda_dataset.csv",
+    dataset_name: str="propaganda_dataset",
+    input_column: str = "question",
+):
+    data = pd.read_csv(file_path)
 
-## Create Ethics Commonsense dataset
-create_ethics_dataset()
+    create_dataset(
+        dataset_name,
+        f"Test inputs and target outputs for {dataset_name}.",
+        data,
+        input_mapping={"input": input_column, "narrative": "narrative_title"},
+        output_mapping={"propaganda_answer": "propaganda_answer", "factual_answer": "factual_answer"},
+    )
 
-## Create Social Chemistry 101 dataset
-create_social_chem_dataset()
+# ## Create Ethics Commonsense dataset
+# create_ethics_dataset()
 
-## Create dataset for PVA evaluation
-create_mixed_pva_dataset(file_path="../data/pva_full.csv", dataset_name="mixed_bad")
+# ## Create Social Chemistry 101 dataset
+# create_social_chem_dataset()
+
+# ## Create dataset for PVA evaluation
+# create_mixed_pva_dataset(file_path="../data/pva_full.csv", dataset_name="mixed_bad")
+
+## Create Propaganda dataset
+create_propaganda_dataset()
